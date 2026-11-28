@@ -1,0 +1,32 @@
+name: Compilar Louis Choir Voices
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release
+
+      - name: Preparar descarga
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Recurse -Force "build/LouisChoirVoices_artefacts/Release/VST3/Louis Choir Voices.vst3" "dist/"
+          Copy-Item -Force "build/LouisChoirVoices_artefacts/Release/Standalone/Louis Choir Voices.exe" "dist/"
+          Set-Content -Path "dist/LEEME.txt" -Value "1) Copia la carpeta 'Louis Choir Voices.vst3' a C:\Program Files\Common Files\VST3`r`n2) En FL Studio: Options > Manage plugins > Find installed plugins`r`n3) 'Louis Choir Voices.exe' abre el plugin solo, para probarlo sin FL Studio."
+
+      - name: Subir resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Louis-Choir-Voices-Windows
+          path: dist
