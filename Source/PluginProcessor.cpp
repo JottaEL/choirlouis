@@ -502,7 +502,7 @@ void LouisChoirVoicesProcessor::runGeneration (juce::Thread& th)
     }
 
     if (allOk)
-        setStatus (juce::String::fromUTF8 ("Listo: " + juce::String (count) + " voces. Arrastra cada WAV a FL Studio o pulsa Reproducir."), false);
+        setStatus (juce::String ("Listo: ") + juce::String (count) + juce::String (" voces. Arrastra cada WAV a FL Studio o pulsa Reproducir."), false);
     else
         setStatus (juce::String::fromUTF8 ("Voces listas, pero no pude guardar algun WAV en Documentos."), false);
 }
